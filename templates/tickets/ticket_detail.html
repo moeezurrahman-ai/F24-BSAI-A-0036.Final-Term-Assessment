@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h1 class="card-title h3">{{ ticket.title }}</h1>
+        <p class="card-text">{{ ticket.description|linebreaks }}</p>
+        <div>Priority: {{ ticket.priority }}</div>
+        <div>Category: {{ ticket.category.name }}</div>
+        <div>Reporter: {{ ticket.reporter.username }}</div>
+        <div>Created: {{ ticket.created_at|date:"d M Y" }}</div>
+    </div>
+</div>
+<div class="mt-3">
+    <a class="btn btn-secondary" href="{% url 'ticket_list' %}">Back to list</a>
+    {% if user == ticket.reporter %}
+        <a class="btn btn-primary" href="{% url 'ticket_update' ticket.pk %}">Edit</a>
+    {% endif %}
+</div>
+{% endblock %}
